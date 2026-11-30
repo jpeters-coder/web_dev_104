@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive DOM | Homework 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Extra styles just for this homework page */
+    .hw-section {
+      margin-bottom: 2.5rem;
+      padding: 1.5rem;
+      background: var(--color-panel);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius);
+    }
+
+    .hw-section h2 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .hw-section p.desc {
+      color: var(--color-muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .message-display {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 1rem 0;
+      min-height: 1.75rem;
+    }
+
+    .preview-line {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 1rem 0;
+      padding: 0.75rem 1rem;
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      border: 2px solid var(--color-muted);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .preview-line.has-text {
+      border-color: var(--color-secondary);
+    }
+
+    .list-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .list-controls input {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 0.5rem 0.75rem;
+      background: var(--color-bg);
+      color: var(--color-text);
+      border: 2px solid var(--color-muted);
+      border-radius: var(--radius);
+      font: inherit;
+    }
+
+    .list-controls input:focus-visible {
+      outline: 2px solid var(--color-secondary);
+      outline-offset: 2px;
+      border-color: var(--color-secondary);
+    }
+
+    .list-controls button,
+    #change-message-btn {
+      background: var(--color-accent);
+      color: var(--color-bg);
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.5rem 1.25rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .list-controls button:focus-visible,
+    #change-message-btn:focus-visible {
+      outline: 2px solid var(--color-secondary);
+      outline-offset: 2px;
+    }
+
+    #task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    #task-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      margin-top: 0.5rem;
+      background: var(--color-bg);
+      border-radius: var(--radius);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    #task-list li:first-child {
+      margin-top: 0;
+    }
+
+    #task-list .remove-btn {
+      background: transparent;
+      color: var(--color-error);
+      border: 1px solid var(--color-error);
+      border-radius: var(--radius);
+      padding: 0.25rem 0.6rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #task-list .remove-btn:focus-visible {
+      outline: 2px solid var(--color-secondary);
+      outline-offset: 2px;
+    }
+
+    .empty-note {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="container header-bar">
+      <div class="header-top">
+        <h1>Homework 7 — Interactive DOM</h1>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects/Work</a></li>
+          <li><a href="about.html">About/Contact</a></li>
+          <li><a href="interactive.html" class="is-active" aria-current="page">Interactive DOM</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="intro">
+      <h2>Interactive DOM Project</h2>
+      <p>One page with all four required parts. Each section is labeled so a grader can test them quickly.</p>
+    </article>
+
+    <!-- Part 1: Button changes content (25 pts) -->
+    <section class="hw-section" id="part-1">
+      <h2>1. Button changes content</h2>
+      <p class="desc">Click the button. The message below updates with no page reload. Uses <code>addEventListener('click')</code>.</p>
+
+      <p class="message-display" id="message-display">Click the button to change this message.</p>
+      <button type="button" id="change-message-btn">Change message</button>
+    </section>
+
+    <!-- Part 2: Style changes on input (15 pts) -->
+    <section class="hw-section" id="part-2">
+      <h2>2. Style changes on input</h2>
+      <p class="desc">Type in the field. The preview line below changes color in real time as you type.</p>
+
+      <label for="color-input" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Type something</label>
+      <input type="text" id="color-input" placeholder="Type here…" style="width:100%;max-width:320px;padding:0.5rem 0.75rem;background:var(--color-bg);color:var(--color-text);border:2px solid var(--color-muted);border-radius:var(--radius);font:inherit;">
+
+      <p class="preview-line" id="preview-line">Preview text appears here</p>
+    </section>
+
+    <!-- Part 3: Dynamic list (15 pts + bonus) -->
+    <section class="hw-section" id="part-3">
+      <h2>3. Dynamic list</h2>
+      <p class="desc">Type a task and click Add. New items are built with <code>createElement</code> and added with <code>appendChild</code>. Each item has a Remove button (bonus).</p>
+
+      <div class="list-controls">
+        <input type="text" id="task-input" placeholder="Enter a task…" aria-label="Task to add">
+        <button type="button" id="add-task-btn">Add</button>
+      </div>
+
+      <ul id="task-list" aria-live="polite"></ul>
+      <p class="empty-note" id="empty-note">No tasks yet. Add one above.</p>
+    </section>
+
+    <!-- Part 4 note -->
+    <section class="hw-section" id="part-4">
+      <h2>4. Code quality</h2>
+      <p class="desc">All JavaScript lives in a separate file (<code>hw7.js</code>). Readable names, no inline onclick handlers, no console errors.</p>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="container">
+      <p>© 2026 Jamaar E. Peters · Homework 7</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="hw7.js"></script>
+</body>
+</html>
