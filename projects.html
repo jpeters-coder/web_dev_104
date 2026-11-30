@@ -12,8 +12,13 @@
 <body>
   <header id="site-header">
     <div class="container header-bar">
-      <h1>Projects & Work Experience</h1>
-      <nav>
+      <div class="header-top">
+        <h1>Projects & Work Experience</h1>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+          Menu
+        </button>
+      </div>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="projects.html" class="is-active" aria-current="page">Projects/Work</a></li>
@@ -53,5 +58,7 @@
       <p>© 2026 Jamaar E. Peters</p>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

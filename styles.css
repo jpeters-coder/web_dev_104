@@ -131,8 +131,44 @@ figcaption {
   padding-block: var(--space-3);
 }
 
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 #site-header h1 {
   margin: 0;
+}
+
+/* Nav toggle button (Milestone 4 – DOM interaction) */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Nav is collapsed by default on small screens */
+#site-nav {
+  display: none;
+}
+
+#site-nav.is-open {
+  display: block;
 }
 
 /* Type selector — flexbox nav, stacked until the tablet breakpoint */
@@ -355,6 +391,19 @@ fieldset.form-field legend {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
+  }
+
+  .header-top {
+    flex: 1;
+  }
+
+  /* Hide the toggle on larger screens; always show the nav */
+  .nav-toggle {
+    display: none;
+  }
+
+  #site-nav {
+    display: block;
   }
 
   nav ul {
